@@ -1,0 +1,155 @@
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+ <!-- left Side - Image/Branding -->
+   <div class="col-lg-6 d-none d-lg-flex p-0">
+  <div class="text-white d-flex flex-column justify-content-center align-items-center text-center w-100"
+       style="background-image: url('bg.jpg'); background-size: cover; background-position: center; min-height: 100vh;">
+
+  <div class="card glass shadow-lg p-4 text-white text-center" 
+     style="border-radius: 20px; max-width: 500px; margin: 0 auto; background:  rgba(67, 53, 42, 0.474);">
+
+  <!-- العنوان مع الأيقونة في نفس السطر -->
+ <div class="d-flex align-items-center justify-content-center mb-4">
+  <i class="fas fa-baby-carriage me-3 logo" style="font-size: 3rem;"></i>
+  <h1 class="fw-bold mb-0 ">Join Bikya Today</h1>
+</div>
+
+
+
+  <p class="lead mb-4">
+    Start buying and selling quality used children's products in our trusted community
+  </p>
+
+  <div class="features-list">
+    <div class="feature-item mb-3 d-flex align-items-center justify-content-center">
+      <i class="fas fa-shopping-cart me-3"></i>
+      <span>Easy Buying & Selling</span>
+    </div>
+    <div class="feature-item mb-3 d-flex align-items-center justify-content-center">
+      <i class="fas fa-star me-3"></i>
+      <span>Quality Products</span>
+    </div>
+    <div class="feature-item d-flex align-items-center justify-content-center">
+      <i class="fas fa-handshake me-3"></i>
+      <span>Trusted Transactions</span>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+    <!-- Right Side - Login Form -->
+    <div class="col-lg-6 d-flex align-items-center justify-content-center "style="background-color: var(--beige-100);">
+      <div class="w-100" style="max-width: 600px;">
+        <div class="text-center mb-4 d-lg-none">
+          <div class="logo-container mb-3 mx-auto">
+            <i class="fas fa-baby-carriage"></i>
+          </div>
+          <h2 class="brand-name">Bikya</h2>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-body p-5">
+            <h3 class="text-center mb-4">Welcome Back!</h3>
+            
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-envelope text-muted"></i>
+                  </span>
+                  <input type="email" class="form-control border-start-0" id="email" formControlName="email"
+                    [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                  <div class="invalid-feedback">
+                    Please enter a valid email address.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-lock text-muted"></i>
+                  </span>
+                  <input [type]="showPassword ? 'text' : 'password'" class="form-control border-start-0" id="password"
+                    formControlName="password"
+                    [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                  <button class="btn btn-outline-secondary border-start-0" type="button" (click)="togglePassword()">
+                    <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                  </button>
+                  <div class="invalid-feedback">
+                    Password is required.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Remember Me -->
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="rememberMe">
+                <label class="form-check-label" for="rememberMe">
+                  Remember me
+                </label>
+              </div>
+
+              <!-- Alert Section -->
+              <ng-container *ngIf="successMessage; else errorBlock">
+                <div class="alert alert-success d-flex align-items-center gap-2 mb-3" role="alert">
+                  <i class="bi bi-check-circle-fill fs-5"></i>
+                  <div>{{ successMessage }}</div>
+                </div>
+              </ng-container>
+
+              <ng-template #errorBlock>
+                <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center gap-2 mb-3" role="alert">
+                  <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                  <div>{{ errorMessage }}</div>
+                </div>
+              </ng-template>
+
+
+              <!-- Reactivate Button -->
+              <div *ngIf=" isDeactivated" class="d-grid mb-3">
+                <button type="button" class="btn btn-outline-primary rounded-pill" (click)="reactivateAccount()">
+                  <i class="bi bi-arrow-clockwise me-2"></i> Reactivate Account
+                </button>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill"
+                  [disabled]="loginForm.invalid || isLoading">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                  <i class="fas fa-sign-in-alt me-2" *ngIf="!isLoading"></i>
+                  {{ isLoading ? 'Signing In...' : 'Sign In' }}
+                </button>
+              </div>
+
+              <!-- Forgot Password -->
+              <div class="text-center">
+                <a routerLink="/forgot-password" class="text-decoration-none">Forgot your password?</a>
+              </div>
+            </form>
+
+            <hr class="my-4">
+
+            <!-- Register -->
+            <div class="text-center">
+              <p class="mb-2">Don't have an account?</p>
+              <a routerLink="/register" class="btn btn-outline-primary rounded-pill">
+                <i class="fas fa-user-plus me-2"></i>Create Account
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
